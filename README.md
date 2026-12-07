@@ -36,14 +36,9 @@ python -m http.server 8080
 
 Abra [http://localhost:8080](http://localhost:8080) no navegador. Também é possível abrir o `index.html` diretamente.
 
-## Publicação
+## Acesse online
 
-O projeto pode ser publicado pelo GitHub Pages:
-
-1. Abra **Settings → Pages** no repositório.
-2. Em **Build and deployment**, selecione **Deploy from a branch**.
-3. Escolha a branch `master` e a pasta `/(root)`.
-4. Salve e aguarde a publicação.
+O portfólio já está publicado pelo GitHub Pages: **[juanlopesdev.github.io/juan-lopes-portfolio](https://juanlopesdev.github.io/juan-lopes-portfolio/)**.
 
 ## Estrutura
 

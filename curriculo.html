@@ -2,31 +2,98 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Currículo profissional de Juan Lopes Silvério">
+  <meta name="description" content="Currículo ATS de Juan Lopes Silvério — desenvolvedor Full Stack .NET">
   <title>Currículo — Juan Lopes Silvério</title>
   <style>
-    *{box-sizing:border-box}body{margin:0;background:#edf0f7;color:#25283a;font:14px/1.42 Arial,sans-serif}.toolbar{position:sticky;top:0;z-index:2;padding:12px;text-align:center;background:#11162b}.toolbar button{border:0;border-radius:8px;padding:11px 17px;background:#8066ef;color:#fff;font-weight:700;cursor:pointer}.toolbar small{display:block;margin-top:5px;color:#c7cbe0;font-size:12px}.sheet{max-width:850px;min-height:1050px;margin:22px auto;padding:42px 48px;background:#fff;box-shadow:0 8px 32px #151a3020}header{padding:0 0 17px;border-bottom:2px solid #8066ef}h1{margin:0;color:#171b32;font-size:30px;line-height:1.1}header .role{margin:6px 0;color:#5141a7;font-size:16px;font-weight:700}.contact{display:flex;flex-wrap:wrap;gap:4px 14px;color:#555c73;font-size:12px}.contact a{color:inherit;text-decoration:none}.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:27px;padding-top:10px}h2{margin:19px 0 9px;padding-bottom:5px;border-bottom:1px solid #dfe1eb;color:#5141a7;font-size:13px;letter-spacing:.08em;text-transform:uppercase}p{margin:5px 0}.summary{color:#44495c}.entry{margin:11px 0}.entry h3{margin:0;font-size:13px;line-height:1.35}.entry .meta{margin-top:2px;color:#6b7081;font-size:11px}.entry p{color:#4d5263;font-size:12px}.skills{display:grid;gap:8px}.skill{font-size:12px}.skill strong{display:block;color:#282c40}.project{padding:10px 12px;border-left:3px solid #8066ef;background:#f6f5ff}.project h3{margin:0;font-size:13px}.project p{font-size:12px;color:#4d5263}.small{color:#606579;font-size:12px}@media(max-width:650px){.sheet{margin:0;padding:28px 22px;min-height:0}.layout{grid-template-columns:1fr;gap:0}h1{font-size:26px}}@media print{body{background:#fff;font-size:10pt}.toolbar{display:none}.sheet{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-shadow:none}.layout{grid-template-columns:1.55fr 1fr;gap:22px}h2{break-after:avoid}.entry,.project{break-inside:avoid}a{color:inherit;text-decoration:none}@page{size:A4;margin:13mm}}
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f4f6; color: #171717; font: 10.5pt/1.42 Arial, Helvetica, sans-serif; }
+    .toolbar { position: sticky; top: 0; z-index: 2; padding: 12px; text-align: center; background: #171717; }
+    .toolbar button { border: 0; border-radius: 5px; padding: 10px 16px; background: #343434; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .toolbar small { display: block; margin-top: 5px; color: #e5e5e5; font-size: 12px; }
+    .sheet { width: min(850px, calc(100% - 32px)); margin: 24px auto; padding: 42px 54px; background: #fff; box-shadow: 0 4px 20px #00000012; }
+    header { padding-bottom: 14px; border-bottom: 1px solid #999; }
+    h1 { margin: 0; font-size: 25pt; line-height: 1.1; letter-spacing: 0; }
+    .role { margin: 5px 0 9px; font-size: 12pt; font-weight: 700; }
+    .contact { margin-top: 7px; font-size: 9.5pt; }
+    .contact span { display: block; margin-top: 2px; }
+    .contact a { color: inherit; text-decoration: none; }
+    h2 { margin: 17px 0 7px; padding-bottom: 3px; border-bottom: 1px solid #bbb; font-size: 11pt; line-height: 1.2; letter-spacing: 0; text-transform: uppercase; }
+    h3 { margin: 0; font-size: 10.5pt; line-height: 1.3; }
+    p { margin: 3px 0; }
+    .summary { margin: 0; }
+    .entry { margin: 9px 0 11px; }
+    .entry .meta { margin: 2px 0 3px; font-size: 9.5pt; }
+    .entry p, .project p { margin-top: 3px; }
+    .skills-list { margin: 0; padding: 0; list-style: none; }
+    .skills-list li { margin: 3px 0; }
+    .project { margin: 8px 0 10px; }
+    .project ul { margin: 4px 0 0; padding-left: 18px; }
+    .project li { margin: 2px 0; }
+    @media(max-width:650px) { .sheet { width: 100%; margin: 0; padding: 28px 22px; box-shadow: none; } h1 { font-size: 22pt; } }
+    @media print { body { background: #fff; font-size: 9.5pt; line-height: 1.32; } .toolbar { display: none; } .sheet { width: auto; max-width: none; margin: 0; padding: 0; box-shadow: none; } h2 { break-after: avoid; } .entry, .project { break-inside: avoid; } a { color: inherit; text-decoration: none; } @page { size: A4; margin: 14mm 16mm; } }
   </style>
 </head>
 <body>
-  <div class="toolbar"><button onclick="window.print()">Baixar currículo em PDF</button><small>Na janela que abrir, selecione “Salvar como PDF”.</small></div>
+  <div class="toolbar"><button type="button" onclick="window.print()" data-i18n="download">Baixar currículo em PDF</button><small data-i18n="printHint">Na janela que abrir, selecione “Salvar como PDF”.</small></div>
   <main class="sheet">
-    <header><h1>Juan Lopes Silvério</h1><p class="role">Desenvolvedor Full Stack · .NET</p><div class="contact"><span>Volta Redonda, RJ</span><a href="mailto:juan.lopes.silverio@gmail.com">juan.lopes.silverio@gmail.com</a><a href="https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/">LinkedIn</a><a href="https://github.com/uanLopesDev">GitHub</a></div></header>
-    <div class="layout">
-      <div>
-        <section><h2>Resumo profissional</h2><p class="summary">Desenvolvedor Full Stack e estudante de Engenharia de Software. Atua com desenvolvimento de sistemas e aplicações web, valorizando Clean Code, boas práticas, princípios SOLID e interfaces responsivas.</p></section>
-        <section><h2>Experiência</h2>
-          <article class="entry"><h3>Programador · UGB — Centro Universitário Geraldo Di Biase</h3><p class="meta">Jan. 2026 — atual · Tempo integral</p><p>Atuação em programação de sistemas e soluções institucionais.</p></article>
-          <article class="entry"><h3>Técnico de Laboratório de Informática · UGB</h3><p class="meta">Jun. 2025 — Dez. 2025</p><p>Suporte aos laboratórios, equipamentos e usuários da instituição.</p></article>
-          <article class="entry"><h3>Estagiário de Software · UGB</h3><p class="meta">Mai. 2024 — Abr. 2025</p><p>Vivência prática em desenvolvimento e manutenção de software.</p></article>
-        </section>
-        <section><h2>Projetos</h2><div class="project"><h3>Adapta</h3><p>Plataforma web que ajuda professores a adaptar avaliações em PDF ou DOCX para estudantes com TEA, dislexia e TDAH. Permite revisar o conteúdo extraído, comparar versões e baixar a avaliação adaptada.</p></div><div class="project"><h3>Inova-SAN · Fontec</h3><p>Projeto reconhecido entre os 15 melhores do Sul do Estado.</p></div></section>
+    <header>
+      <h1>Juan Lopes Silvério</h1>
+      <p class="role" data-i18n="role">Desenvolvedor Full Stack .NET</p>
+      <div class="contact">
+        <span data-i18n="location">Volta Redonda, RJ, Brasil</span>
+        <span><span data-i18n="phone">Telefone</span>: <a href="tel:+5524999357885">+55 24 99935-7885</a></span>
+        <span><span data-i18n="emailLabel">E-mail</span>: <a href="mailto:juan.lopes.silverio@gmail.com">juan.lopes.silverio@gmail.com</a></span>
+        <span>LinkedIn: <a href="https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/">linkedin.com/in/juan-lopes-silvério</a></span>
+        <span>GitHub: <a href="https://github.com/uanLopesDev">github.com/uanLopesDev</a></span>
       </div>
-      <aside>
-        <section><h2>Formação</h2><article class="entry"><h3>Engenharia de Software</h3><p class="meta">UGB-FERP · 2024–2027</p></article><article class="entry"><h3>Técnico em Automação Industrial</h3><p class="meta">Firjan SENAI · 2021–2023</p></article></section>
-        <section><h2>Competências</h2><div class="skills"><p class="skill"><strong>Backend</strong>C#, .NET, ASP.NET Core, APIs REST, Entity Framework</p><p class="skill"><strong>Frontend</strong>JavaScript, TypeScript, React, HTML, CSS</p><p class="skill"><strong>Banco de dados</strong>SQL Server, PostgreSQL, MySQL</p><p class="skill"><strong>Práticas</strong>Clean Code, SOLID, UI/UX responsivo</p><p class="skill"><strong>Ferramentas</strong>Git, GitHub, Postman, Swagger</p></div></section>
-      </aside>
-    </div>
+    </header>
+    <section>
+      <h2 data-i18n="summaryTitle">Resumo profissional</h2>
+      <p class="summary" data-i18n="summary">Desenvolvedor Full Stack com experiência profissional em desenvolvimento de sistemas e aplicações web. Atua com C#, .NET, ASP.NET Core, APIs REST e bancos de dados relacionais. Estudante de Engenharia de Software, com atenção a Clean Code, boas práticas, princípios SOLID e interfaces responsivas.</p>
+    </section>
+    <section>
+      <h2 data-i18n="skillsTitle">Competências técnicas</h2>
+      <ul class="skills-list">
+        <li><strong data-i18n="backend">Back-end:</strong> C#, .NET, ASP.NET Core, APIs REST, Entity Framework Core</li>
+        <li><strong data-i18n="frontend">Front-end:</strong> JavaScript, TypeScript, React, HTML5, CSS3</li>
+        <li><strong data-i18n="databases">Bancos de dados:</strong> SQL Server, PostgreSQL, MySQL, SQL</li>
+        <li><strong data-i18n="practices">Práticas:</strong> Clean Code, princípios SOLID, UI/UX responsivo</li>
+        <li><strong data-i18n="tools">Ferramentas:</strong> Git, GitHub, Postman, Swagger</li>
+      </ul>
+    </section>
+    <section>
+      <h2 data-i18n="experienceTitle">Experiência profissional</h2>
+      <article class="entry"><h3 data-i18n="programmer">Programador | UGB — Centro Universitário Geraldo Di Biase</h3><p class="meta" data-i18n="programmerMeta">Janeiro de 2026 — Atual | Tempo integral</p><p data-i18n="programmerDescription">Atuação em programação de sistemas e soluções institucionais.</p></article>
+      <article class="entry"><h3 data-i18n="labTech">Técnico de Laboratório de Informática | UGB — Centro Universitário Geraldo Di Biase</h3><p class="meta" data-i18n="labMeta">Junho de 2025 — Dezembro de 2025</p><p data-i18n="labDescription">Suporte aos laboratórios, equipamentos e usuários da instituição.</p></article>
+      <article class="entry"><h3 data-i18n="intern">Estagiário de Software | UGB — Centro Universitário Geraldo Di Biase</h3><p class="meta" data-i18n="internMeta">Maio de 2024 — Abril de 2025</p><p data-i18n="internDescription">Vivência prática em desenvolvimento e manutenção de software.</p></article>
+    </section>
+    <section>
+      <h2 data-i18n="projectsTitle">Projetos selecionados</h2>
+      <article class="project">
+        <h3>Adapta | Plataforma de apoio à adaptação de avaliações</h3>
+        <p data-i18n="adapta">Plataforma web que ajuda professores a adaptar avaliações em PDF ou DOCX para estudantes com TEA, dislexia e TDAH. Permite revisar o conteúdo extraído, comparar versões e baixar a avaliação adaptada.</p>
+        <p><strong data-i18n="projectTech">Tecnologias:</strong> C#, .NET 10, ASP.NET Core MVC, Entity Framework Core, SQL Server, Gemini API e QuestPDF.</p>
+      </article>
+      <article class="project"><h3>Inova-SAN | Fontec</h3><p data-i18n="inova">Projeto acadêmico de tecnologia e prevenção auditiva, selecionado entre os 15 melhores projetos do Sul do Estado.</p></article>
+    </section>
+    <section>
+      <h2 data-i18n="educationTitle">Formação acadêmica</h2>
+      <article class="entry"><h3 data-i18n="softwareEngineering">Engenharia de Software</h3><p class="meta">UGB-FERP — Centro Universitário Geraldo Di Biase | 2024–2027</p></article>
+      <article class="entry"><h3 data-i18n="industrialAutomation">Técnico em Automação Industrial</h3><p class="meta">Firjan SENAI Volta Redonda | 2021–2023</p></article>
+    </section>
   </main>
+<script>
+(() => {
+  const language = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'pt';
+  const messages = {
+    pt: { download:'Baixar currículo em PDF', printHint:'Na janela que abrir, selecione “Salvar como PDF”.', role:'Desenvolvedor Full Stack .NET', location:'Volta Redonda, RJ, Brasil', phone:'Telefone', emailLabel:'E-mail', summaryTitle:'Resumo profissional', summary:'Desenvolvedor Full Stack com experiência profissional em desenvolvimento de sistemas e aplicações web. Atua com C#, .NET, ASP.NET Core, APIs REST e bancos de dados relacionais. Estudante de Engenharia de Software, com atenção a Clean Code, boas práticas, princípios SOLID e interfaces responsivas.', skillsTitle:'Competências técnicas', backend:'Back-end:', frontend:'Front-end:', databases:'Bancos de dados:', practices:'Práticas:', tools:'Ferramentas:', experienceTitle:'Experiência profissional', programmer:'Programador | UGB — Centro Universitário Geraldo Di Biase', programmerMeta:'Janeiro de 2026 — Atual | Tempo integral', programmerDescription:'Atuação em programação de sistemas e soluções institucionais.', labTech:'Técnico de Laboratório de Informática | UGB — Centro Universitário Geraldo Di Biase', labMeta:'Junho de 2025 — Dezembro de 2025', labDescription:'Suporte aos laboratórios, equipamentos e usuários da instituição.', intern:'Estagiário de Software | UGB — Centro Universitário Geraldo Di Biase', internMeta:'Maio de 2024 — Abril de 2025', internDescription:'Vivência prática em desenvolvimento e manutenção de software.', projectsTitle:'Projetos selecionados', projectTech:'Tecnologias:', adapta:'Plataforma web que ajuda professores a adaptar avaliações em PDF ou DOCX para estudantes com TEA, dislexia e TDAH. Permite revisar o conteúdo extraído, comparar versões e baixar a avaliação adaptada.', inova:'Projeto acadêmico de tecnologia e prevenção auditiva, selecionado entre os 15 melhores projetos do Sul do Estado.', educationTitle:'Formação acadêmica', softwareEngineering:'Engenharia de Software', industrialAutomation:'Técnico em Automação Industrial' },
+    en: { download:'Download résumé as PDF', printHint:'In the print dialog, choose “Save as PDF”.', role:'Full Stack Developer .NET', location:'Volta Redonda, RJ, Brazil', phone:'Phone', emailLabel:'Email', summaryTitle:'Professional summary', summary:'Full Stack developer with professional experience developing systems and web applications. Works with C#, .NET, ASP.NET Core, REST APIs, and relational databases. Software Engineering student focused on clean code, good practices, SOLID principles, and responsive interfaces.', skillsTitle:'Technical skills', backend:'Back end:', frontend:'Front end:', databases:'Databases:', practices:'Practices:', tools:'Tools:', experienceTitle:'Professional experience', programmer:'Programmer | UGB — Geraldo Di Biase University Center', programmerMeta:'January 2026 — Present | Full time', programmerDescription:'Works on programming systems and institutional software solutions.', labTech:'IT Lab Technician | UGB — Geraldo Di Biase University Center', labMeta:'June 2025 — December 2025', labDescription:'Provided support for university computer labs, equipment, and users.', intern:'Software Intern | UGB — Geraldo Di Biase University Center', internMeta:'May 2024 — April 2025', internDescription:'Gained practical experience in software development and maintenance.', projectsTitle:'Selected projects', projectTech:'Technologies:', adapta:'A web platform that helps teachers adapt PDF or DOCX assessments for students with ASD, Dyslexia, and ADHD. Teachers can review extracted content, compare versions, and download the adapted assessment.', inova:'Academic project in technology and hearing health awareness, selected among the 15 best projects in the southern region of the state.', educationTitle:'Education', softwareEngineering:'Software Engineering', industrialAutomation:'Industrial Automation Technician' }
+  };
+  const text = messages[language];
+  document.documentElement.lang = language === 'en' ? 'en' : 'pt-BR';
+  document.title = language === 'en' ? 'Résumé — Juan Lopes Silvério' : 'Currículo — Juan Lopes Silvério';
+  document.querySelectorAll('[data-i18n]').forEach((element) => { if (text[element.dataset.i18n]) element.textContent = text[element.dataset.i18n]; });
+})();
+</script>
 </body>
 </html>

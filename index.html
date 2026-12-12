@@ -15,10 +15,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('js');
+      try {
+        const theme = localStorage.getItem('portfolio-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        const language = localStorage.getItem('portfolio-language') || (navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'pt');
+        root.dataset.theme = theme;
+        root.lang = language === 'en' ? 'en' : 'pt-BR';
+      } catch { root.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="bg-fx" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="grid-fx"></div></div>
 
@@ -27,14 +38,25 @@
       <a class="brand" href="#inicio" aria-label="Juan Lopes — início"><span class="brand-mark">JL</span><span class="brand-name">Juan Lopes</span></a>
       <nav aria-label="Navegação principal" class="nav" id="nav">
         <ul class="nav-list">
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#stack">Stack</a></li>
-          <li><a href="#experiencia">Experiência</a></li>
-          <li><a href="#formacao">Formação</a></li>
-          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#sobre" data-i18n="navAbout">Sobre</a></li>
+          <li><a href="#stack" data-i18n="navStack">Stack</a></li>
+          <li><a href="#experiencia" data-i18n="navExperience">Experiência</a></li>
+          <li><a href="#formacao" data-i18n="navEducation">Formação</a></li>
+          <li><a href="#projetos" data-i18n="navProjects">Projetos</a></li>
         </ul>
-        <a class="btn btn-primary nav-cta" href="#contato">Vamos conversar</a>
+        <a class="btn btn-primary nav-cta" href="#contato" data-i18n="navContact">Vamos conversar</a>
       </nav>
+      <div class="header-tools" aria-label="Preferências do site">
+        <div class="language-switch" role="group" aria-label="Idioma">
+          <button type="button" data-set-language="pt" aria-pressed="true" aria-label="Exibir em português">PT</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-set-language="en" aria-pressed="false" aria-label="Display in English">EN</button>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
+        </button>
+      </div>
       <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </div>
   </header>
@@ -48,20 +70,20 @@
           <span class="line"><span class="word grad" style="--i:2">Silvério.</span></span>
         </h1>
         <p class="hero-role reveal" style="--d:3">
-          <span class="role-prefix">Eu sou</span>
+          <span class="role-prefix" data-i18n="rolePrefix">Eu sou</span>
           <span class="typed" id="typed" aria-live="off">Desenvolvedor Full Stack</span><span class="caret" aria-hidden="true"></span>
         </p>
-        <p class="hero-intro reveal" style="--d:4">Desenvolvo aplicações web e APIs com foco em código organizado, experiência de uso e soluções que evoluem com clareza.</p>
+        <p class="hero-intro reveal" style="--d:4" data-i18n="heroIntro">Desenvolvo aplicações web e APIs com foco em código organizado, experiência de uso e soluções que evoluem com clareza.</p>
         <div class="hero-actions reveal" style="--d:5">
-          <a class="btn btn-primary magnetic" href="#projetos">Ver projetos
+          <a class="btn btn-primary magnetic" href="#projetos"><span data-i18n="seeProjects">Ver projetos</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg></a>
           <a class="btn btn-ghost magnetic" href="https://github.com/uanLopesDev" target="_blank" rel="noopener noreferrer">
             <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.7-1.3-2.3-.3-4.7-1.1-4.7-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.7Z"/></svg>
             GitHub</a>
-          <a class="cv-link btn btn-ghost magnetic" href="curriculo.html" target="_blank" rel="noopener" aria-label="Abrir currículo e baixar como PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 17v4h14v-4"/></svg><span>Baixar currículo PDF</span></a>
+          <a class="cv-link btn btn-ghost magnetic" href="curriculo.html" target="_blank" rel="noopener" aria-label="Abrir currículo e baixar como PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 17v4h14v-4"/></svg><span data-i18n="downloadCv">Baixar currículo PDF</span></a>
         </div>
         <ul class="hero-chips reveal" style="--d:6" aria-label="Competências principais">
-          <li>Clean Code</li><li>Boas práticas</li><li>UI/UX responsivo</li><li>Princípios SOLID</li>
+          <li>Clean Code</li><li data-i18n="goodPractices">Boas práticas</li><li data-i18n="heroUx">UI/UX responsivo</li><li data-i18n="solidPrinciples">Princípios SOLID</li>
         </ul>
       </div>
 
@@ -90,103 +112,103 @@
 
     <!-- SOBRE -->
     <section id="sobre" class="section container about">
-      <header class="section-head reveal"><span class="kicker">01 — Sobre mim</span>
-        <h2>Código bem pensado, interfaces claras e <em>evolução constante.</em></h2></header>
+      <header class="section-head reveal"><span class="kicker" data-i18n="aboutKicker">01 — Sobre mim</span>
+        <h2 data-i18n-html="aboutHeading">Código bem pensado, interfaces claras e <em>evolução constante.</em></h2></header>
       <div class="bento">
         <article class="card about-text reveal" style="--d:0" data-spot>
-          <p>Atuo como programador na UGB — Centro Universitário Geraldo Di Biase, enquanto curso Engenharia de Software. Minha trajetória combina desenvolvimento de sistemas, suporte à tecnologia e interfaces web.</p>
-          <p>Meu foco é Full Stack: conectar experiências de uso bem resolvidas a APIs, dados e código organizado. Valorizo boas práticas, princípios SOLID e soluções simples de manter.</p>
-          <a class="link-arrow" href="https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/" target="_blank" rel="noopener noreferrer">Conhecer trajetória no LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p data-i18n="aboutP1">Atuo como programador na UGB — Centro Universitário Geraldo Di Biase, enquanto curso Engenharia de Software. Minha trajetória combina desenvolvimento de sistemas, suporte à tecnologia e interfaces web.</p>
+          <p data-i18n="aboutP2">Meu foco é Full Stack: conectar experiências de uso bem resolvidas a APIs, dados e código organizado. Valorizo boas práticas, princípios SOLID e soluções simples de manter.</p>
+          <a class="link-arrow" href="https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/" target="_blank" rel="noopener noreferrer"><span data-i18n="linkedinJourney">Conhecer trajetória no LinkedIn</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </article>
       </div>
     </section>
 
     <!-- STACK -->
     <section id="stack" class="section container stack">
-      <header class="section-head reveal"><h2>Ferramentas para transformar requisitos em <em>software útil.</em></h2>
-        <p class="lead">Uma base voltada para sistemas web, dados e desenvolvimento de APIs.</p></header>
+      <header class="section-head reveal"><h2 data-i18n-html="stackHeading">Ferramentas para transformar requisitos em <em>software útil.</em></h2>
+        <p class="lead" data-i18n="stackLead">Uma base voltada para sistemas web, dados e desenvolvimento de APIs.</p></header>
       <div class="stack-grid">
         <article class="card skill reveal" style="--d:0" data-spot data-tilt>
           <div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-          <p class="tag-line">01 / Back-end</p><h3>Aplicações &amp; APIs</h3>
+          <p class="tag-line" data-i18n="stackBackend">01 / Back-end</p><h3 data-i18n="applicationsApis">Aplicações &amp; APIs</h3>
           <ul class="pills"><li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>APIs REST</li><li>Entity Framework</li></ul>
         </article>
         <article class="card skill featured reveal" style="--d:1" data-spot data-tilt>
           <div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
-          <p class="tag-line">02 / Dados</p><h3>Persistência consciente</h3>
-          <ul class="pills"><li>SQL Server</li><li>Bancos relacionais</li><li>Modelagem de dados</li><li>Consultas SQL</li><li>Relatórios</li></ul>
+          <p class="tag-line" data-i18n="stackData">02 / Dados</p><h3 data-i18n="dataPersistence">Persistência consciente</h3>
+          <ul class="pills"><li>SQL Server</li><li data-i18n="relationalDb">Bancos relacionais</li><li data-i18n="dataModeling">Modelagem de dados</li><li>SQL queries</li><li data-i18n="reports">Relatórios</li></ul>
         </article>
         <article class="card skill reveal" style="--d:2" data-spot data-tilt>
           <div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
-          <p class="tag-line">03 / Front-end</p><h3>Interfaces web</h3>
-          <ul class="pills"><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>UX/UI</li><li>Design responsivo</li></ul>
+          <p class="tag-line" data-i18n="stackFrontend">03 / Front-end</p><h3 data-i18n="webInterfaces">Interfaces web</h3>
+          <ul class="pills"><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>UX/UI</li><li data-i18n="responsiveDesign">Design responsivo</li></ul>
         </article>
         <article class="card skill reveal" style="--d:3" data-spot data-tilt>
           <div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 2-11 5"/></svg></div>
-          <p class="tag-line">04 / Fluxo</p><h3>Entrega e colaboração</h3>
-          <ul class="pills"><li>Git</li><li>GitHub</li><li>Versionamento</li><li>Organização de código</li></ul>
+          <p class="tag-line" data-i18n="stackWorkflow">04 / Fluxo</p><h3 data-i18n="delivery">Entrega e colaboração</h3>
+          <ul class="pills"><li>Git</li><li>GitHub</li><li data-i18n="versionControl">Versionamento</li><li data-i18n="codeOrganization">Organização de código</li></ul>
         </article>
       </div>
       <aside class="callout reveal">
         <span class="callout-icon" aria-hidden="true">✦</span>
-        <p><strong>Como trabalho:</strong> boas práticas de desenvolvimento, atenção à experiência de uso (UI/UX), código legível e princípios SOLID como referência para soluções mais organizadas e fáceis de evoluir.</p>
+        <p data-i18n-html="workStyle"><strong>Como trabalho:</strong> boas práticas de desenvolvimento, atenção à experiência de uso (UI/UX), código legível e princípios SOLID como referência para soluções mais organizadas e fáceis de evoluir.</p>
       </aside>
     </section>
 
     <!-- EXPERIÊNCIA -->
     <section id="experiencia" class="section container split">
-      <header class="section-head sticky reveal"><span class="kicker">02 — Experiência profissional</span>
-        <h2>Experiência que aproxima <em>estudo e prática.</em></h2></header>
+      <header class="section-head sticky reveal"><span class="kicker" data-i18n="experienceKicker">02 — Experiência profissional</span>
+        <h2 data-i18n-html="experienceHeading">Experiência que aproxima <em>estudo e prática.</em></h2></header>
       <ol class="timeline" data-timeline>
         <li class="t-item reveal"><span class="t-dot"></span>
-          <article class="card" data-spot><p class="time">Jan. 2026 — Atual</p><h3>Programador</h3><p>UGB — Centro Universitário Geraldo Di Biase</p><span class="chip">Tempo integral</span></article></li>
+          <article class="card" data-spot><p class="time" data-i18n="programmerDate">Jan. 2026 — Atual</p><h3 data-i18n="programmer">Programador</h3><p>UGB — Centro Universitário Geraldo Di Biase</p><span class="chip" data-i18n="fullTime">Tempo integral</span></article></li>
         <li class="t-item reveal"><span class="t-dot"></span>
-          <article class="card" data-spot><p class="time">Jun. 2025 — Dez. 2025</p><h3>Técnico de Laboratório de Informática</h3><p>UGB — Centro Universitário Geraldo Di Biase</p></article></li>
+          <article class="card" data-spot><p class="time" data-i18n="labDate">Jun. 2025 — Dez. 2025</p><h3 data-i18n="labTech">Técnico de Laboratório de Informática</h3><p>UGB — Centro Universitário Geraldo Di Biase</p></article></li>
         <li class="t-item reveal"><span class="t-dot"></span>
-          <article class="card" data-spot><p class="time">Mai. 2024 — Abr. 2025</p><h3>Estagiário de Software</h3><p>UGB — Centro Universitário Geraldo Di Biase</p></article></li>
+          <article class="card" data-spot><p class="time" data-i18n="internDate">Mai. 2024 — Abr. 2025</p><h3 data-i18n="softwareIntern">Estagiário de Software</h3><p>UGB — Centro Universitário Geraldo Di Biase</p></article></li>
       </ol>
     </section>
 
     <!-- FORMAÇÃO -->
     <section id="formacao" class="section container split">
-      <header class="section-head sticky reveal"><span class="kicker">03 — Formação acadêmica</span>
-        <h2>Base técnica para continuar <em>construindo melhor.</em></h2></header>
+      <header class="section-head sticky reveal"><span class="kicker" data-i18n="educationKicker">03 — Formação acadêmica</span>
+        <h2 data-i18n-html="educationHeading">Base técnica para continuar <em>construindo melhor.</em></h2></header>
       <ol class="timeline" data-timeline>
         <li class="t-item reveal"><span class="t-dot"></span>
-          <article class="card" data-spot><p class="time">2024 — 2027</p><h3>Engenharia de Software</h3><p>UGB-FERP · Centro Universitário Geraldo Di Biase</p></article></li>
+          <article class="card" data-spot><p class="time">2024 — 2027</p><h3 data-i18n="softwareEngineering">Engenharia de Software</h3><p>UGB-FERP · Centro Universitário Geraldo Di Biase</p></article></li>
         <li class="t-item reveal"><span class="t-dot"></span>
-          <article class="card" data-spot><p class="time">2021 — 2023</p><h3>Técnico em Automação Industrial</h3><p>Firjan SENAI Volta Redonda</p></article></li>
+          <article class="card" data-spot><p class="time">2021 — 2023</p><h3 data-i18n="industrialAutomation">Técnico em Automação Industrial</h3><p>Firjan SENAI Volta Redonda</p></article></li>
       </ol>
     </section>
 
     <!-- PROJETOS -->
     <section id="projetos" class="section container projects">
-      <header class="section-head reveal"><span class="kicker">04 — Projetos selecionados</span>
-        <h2>Ideias em processo de <em>virar produto.</em></h2>
-        <a class="link-arrow" href="https://github.com/uanLopesDev" target="_blank" rel="noopener noreferrer">Ver GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></header>
+      <header class="section-head reveal"><span class="kicker" data-i18n="projectsKicker">04 — Projetos selecionados</span>
+        <h2 data-i18n-html="projectsHeading">Ideias em processo de <em>virar produto.</em></h2>
+        <a class="link-arrow" href="https://github.com/uanLopesDev" target="_blank" rel="noopener noreferrer"><span data-i18n="viewGithub">Ver GitHub</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></header>
       <article class="project card reveal" data-spot>
         <div class="project-visual adapta-visual" aria-hidden="true">
           <div class="pv-grid"></div>
           <div class="docs" data-tilt>
-            <div class="doc doc-old"><b>Original</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="doc doc-old"><b data-i18n="original">Original</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <span class="doc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></span>
-            <div class="doc doc-new"><b>Adaptada</b><i class="hl"></i><i></i><i></i><i class="hl"></i><i></i></div>
+            <div class="doc doc-new"><b data-i18n="adapted">Adaptada</b><i class="hl"></i><i></i><i></i><i class="hl"></i><i></i></div>
           </div>
-          <span class="pv-badge">TEA · Dislexia · TDAH</span>
+          <span class="pv-badge" data-i18n="adaptaAudience">TEA · Dislexia · TDAH</span>
           <i class="orb o1"></i><i class="orb o2"></i>
         </div>
         <div class="project-info">
-          <p class="tag-line">Projeto / 01 · MVP</p>
+          <p class="tag-line" data-i18n="projectOneTag">Projeto / 01 · MVP</p>
           <h3>Adapta</h3>
-          <p>Plataforma web para professores revisarem e adaptarem a apresentação de avaliações escolares em PDF ou DOCX, voltada a estudantes com Autismo (TEA), Dislexia e TDAH. O professor envia a prova, confere a extração, escolhe os apoios, compara o resultado e aprova antes de baixar o PDF.</p>
+          <p data-i18n="adaptaDescription">Plataforma web para professores revisarem e adaptarem a apresentação de avaliações escolares em PDF ou DOCX, voltada a estudantes com Autismo (TEA), Dislexia e TDAH. O professor envia a prova, confere a extração, escolhe os apoios, compara o resultado e aprova antes de baixar o PDF.</p>
           <ul class="feat">
-            <li>Extração de questões e revisão manual antes da adaptação</li>
-            <li>Comparativo visual entre a versão original e a adaptada</li>
-            <li>Ajustes com IA (Gemini) ou apenas por regras de apresentação</li>
-            <li>Login de professores, gestão de usuários e documentos privados</li>
+            <li data-i18n="adaptaFeature1">Extração de questões e revisão manual antes da adaptação</li>
+            <li data-i18n="adaptaFeature2">Comparativo visual entre a versão original e a adaptada</li>
+            <li data-i18n="adaptaFeature3">Ajustes com IA (Gemini) ou apenas por regras de apresentação</li>
+            <li data-i18n="adaptaFeature4">Login de professores, gestão de usuários e documentos privados</li>
           </ul>
           <ul class="pills"><li>C# · .NET 10</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>SQL Server</li><li>Gemini API</li><li>QuestPDF</li></ul>
-          <a class="btn btn-ghost" href="https://github.com/JuanLopesDev/Adapta-ia" target="_blank" rel="noopener noreferrer">Ver no GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/JuanLopesDev/Adapta-ia" target="_blank" rel="noopener noreferrer"><span data-i18n="viewOnGithub">Ver no GitHub</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </article>
       <article class="project project-alt card reveal" data-spot>
@@ -200,30 +222,31 @@
           <i class="orb o1"></i><i class="orb o2"></i>
         </div>
         <div class="project-info">
-          <p class="tag-line">Projeto / 02</p>
+          <p class="tag-line" data-i18n="projectTwoTag">Projeto / 02</p>
           <h3>Fontec · Inova-San</h3>
-          <p>Ideia desenvolvida em contexto acadêmico, conectando tecnologia e prevenção auditiva. O projeto ficou entre os 15 melhores projetos do Sul do Estado.</p>
-          <ul class="pills"><li>Projeto acadêmico</li><li>Inova-San</li><li>Top 15 Sul do Estado</li></ul>
-          <a class="btn btn-ghost" href="https://ugb.edu.br/noticias/curso-de-fonoaudiologia-promove-eventos-no-campus-vr" target="_blank" rel="noopener noreferrer">Ver contexto do projeto
+          <p data-i18n="inovaDescription">Ideia desenvolvida em contexto acadêmico, conectando tecnologia e prevenção auditiva. O projeto ficou entre os 15 melhores projetos do Sul do Estado.</p>
+          <ul class="pills"><li data-i18n="academicProject">Projeto acadêmico</li><li>Inova-San</li><li data-i18n="top15">Top 15 Sul do Estado</li></ul>
+          <a class="btn btn-ghost" href="https://ugb.edu.br/noticias/curso-de-fonoaudiologia-promove-eventos-no-campus-vr" target="_blank" rel="noopener noreferrer"><span data-i18n="viewProjectContext">Ver contexto do projeto</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </article>
-      <aside class="callout reveal"><span class="callout-icon" aria-hidden="true">+</span><p>Mais projetos serão adicionados a partir dos repositórios públicos verificados.</p></aside>
+      <aside class="callout reveal"><span class="callout-icon" aria-hidden="true">+</span><p data-i18n="moreProjects">Mais projetos serão adicionados a partir dos repositórios públicos verificados.</p></aside>
     </section>
 
     <!-- CONTATO -->
     <section id="contato" class="section container contact">
       <div class="cta reveal">
         <div class="cta-glow" aria-hidden="true"></div>
-        <h2>Vamos construir algo <em>relevante?</em></h2>
-        <p class="lead">Estou aberto a oportunidades e parcerias para criar soluções claras, bem construídas e úteis para as pessoas.</p>
+        <span class="kicker" data-i18n="contactKicker">Próxima conexão</span>
+        <h2 data-i18n-html="contactHeading">Vamos construir algo <em>relevante?</em></h2>
+        <p class="lead" data-i18n="contactLead">Estou aberto a oportunidades e parcerias para criar soluções claras, bem construídas e úteis para as pessoas.</p>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg magnetic" href="mailto:juan.lopes.silverio@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Enviar e-mail</a>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <span data-i18n="sendEmail">Enviar e-mail</span></a>
           <a class="btn btn-ghost btn-lg magnetic" href="https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/" target="_blank" rel="noopener noreferrer">
             <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5A1.5 1.5 0 1 1 2 3.5a1.5 1.5 0 0 1 3 0ZM2.3 8h3.4v11H2.3V8Zm5.5 0H11v1.5h.1c.5-1 1.8-2 3.8-2 4.1 0 4.8 2.6 4.8 6V19h-3.4v-4.9c0-1.2 0-3-2-3s-2.3 1.4-2.3 2.9V19H7.8V8Z"/></svg> LinkedIn</a>
         </div>
-        <button class="copy-mail" type="button" data-copy="juan.lopes.silverio@gmail.com"><span class="copy-label">juan.lopes.silverio@gmail.com</span><span class="copy-hint">Copiar</span></button>
+        <button class="copy-mail" type="button" data-copy="juan.lopes.silverio@gmail.com"><span class="copy-label">juan.lopes.silverio@gmail.com</span><span class="copy-hint" data-i18n="copy">Copiar</span></button>
       </div>
     </section>
   </main>
@@ -232,7 +255,7 @@
     <div class="container footer-inner">
       <div class="footer-top">
         <a class="brand" href="#inicio" aria-label="Voltar ao início"><span class="brand-mark">JL</span><span class="brand-name">Juan Lopes</span></a>
-        <p>Desenvolvedor Full Stack criando experiências web úteis, consistentes e fáceis de manter.</p>
+        <p data-i18n="footerDescription">Desenvolvedor Full Stack criando experiências web úteis, consistentes e fáceis de manter.</p>
         <div class="socials">
           <a href="https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5A1.5 1.5 0 1 1 2 3.5a1.5 1.5 0 0 1 3 0ZM2.3 8h3.4v11H2.3V8Zm5.5 0H11v1.5h.1c.5-1 1.8-2 3.8-2 4.1 0 4.8 2.6 4.8 6V19h-3.4v-4.9c0-1.2 0-3-2-3s-2.3 1.4-2.3 2.9V19H7.8V8Z"/></svg></a>
           <a href="https://github.com/uanLopesDev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.7-1.3-2.3-.3-4.7-1.1-4.7-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.7Z"/></svg></a>
@@ -241,8 +264,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Juan Lopes Silvério · Volta Redonda, RJ · Brasil</p>
-        <a href="#inicio">Voltar ao topo ↑</a>
+        <p>© <span id="year">2026</span> Juan Lopes Silvério · Volta Redonda, RJ · <span data-i18n="country">Brasil</span></p>
+        <a href="#inicio" data-i18n="backTop">Voltar ao topo ↑</a>
       </div>
     </div>
   </footer>

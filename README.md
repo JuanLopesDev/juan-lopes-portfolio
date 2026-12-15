@@ -1,58 +1,45 @@
-<div align="center">
+# Juan Lopes Silvério · Portfólio
 
-# Juan Lopes Silvério
+Portfólio profissional com projetos, experiência, formação e contatos.
 
-### Desenvolvedor Full Stack
+**[Acesse juanlopes.com.br](https://juanlopes.com.br/)**
 
-Portfólio pessoal para apresentar minha trajetória, tecnologias e projetos em desenvolvimento de software.
+## A experiência
 
-[Acessar portfólio](https://juanlopesdev.github.io/juan-lopes-portfolio/) · [LinkedIn](https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/) · [GitHub](https://github.com/uanLopesDev)
-
-</div>
-
----
-
-## Sobre o projeto
-
-Este repositório contém meu portfólio profissional. A página reúne uma apresentação pessoal, competências, experiência, formação e projetos, com navegação adaptada para celular e computador.
-
-## Tecnologias
-
-- HTML5
-- CSS3
-- JavaScript
-
-O site é estático e não precisa instalar dependências nem executar etapa de build.
+- Interface responsiva com temas claro e escuro.
+- Conteúdo em português e inglês.
+- Apresentação dos projetos Adapta e Fontec · Inova-San.
+- Currículo em formato adequado para impressão ou exportação em PDF.
+- Contatos por e-mail, LinkedIn, GitHub e WhatsApp.
 
 ## Executar localmente
 
-Clone o repositório e inicie um servidor na pasta do projeto:
+Esta versão contém os arquivos de produção do site, incluindo os bundles JavaScript e CSS, imagens e fontes. O código-fonte de desenvolvimento não está incluído nesta distribuição.
+
+Após clonar o repositório, execute na pasta do projeto:
 
 ```bash
-git clone https://github.com/JuanLopesDev/juan-lopes-portfolio.git
-cd juan-lopes-portfolio
 python -m http.server 8080
 ```
 
-Abra [http://localhost:8080](http://localhost:8080) no navegador. Também é possível abrir o `index.html` diretamente.
+Abra [localhost:8080](http://localhost:8080). Use um servidor HTTP local para carregar os módulos JavaScript.
 
-## Acesse online
+## Publicação
 
-O portfólio já está publicado pelo GitHub Pages: **[juanlopesdev.github.io/juan-lopes-portfolio](https://juanlopesdev.github.io/juan-lopes-portfolio/)**.
+O GitHub Pages publica a branch `master`, na pasta raiz. O arquivo `CNAME` mantém o domínio personalizado `juanlopes.com.br`, e `.nojekyll` permite servir os arquivos estáticos diretamente.
 
 ## Estrutura
 
 ```text
 .
-├── assets/          # Imagens do portfólio
-├── curriculo.html   # Currículo para imprimir ou salvar em PDF
-├── index.html       # Página principal
-├── script.js        # Interações e navegação
-└── styles.css       # Estilos e layout responsivo
+├── assets/          # Bundles JavaScript e CSS, imagens e fontes
+├── curriculo.html   # Currículo com opção de impressão/PDF
+├── favicon.svg
+├── index.html
+├── CNAME
+└── .nojekyll
 ```
 
 ## Contato
 
-- E-mail: [juan.lopes.silverio@gmail.com](mailto:juan.lopes.silverio@gmail.com)
-- LinkedIn: [juan-lopes-silvério](https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/)
-- GitHub: [uanLopesDev](https://github.com/uanLopesDev)
+[LinkedIn](https://www.linkedin.com/in/juan-lopes-silv%C3%A9rio/) · [GitHub](https://github.com/JuanLopesDev) · [E-mail](mailto:juan.lopes.silverio@gmail.com)

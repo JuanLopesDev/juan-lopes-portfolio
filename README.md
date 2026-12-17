@@ -10,6 +10,8 @@ Portfólio profissional com projetos, experiência, formação e contatos.
 - Conteúdo em português e inglês.
 - Apresentação dos projetos Adapta e Fontec · Inova-San.
 - Currículo em formato adequado para impressão ou exportação em PDF.
+- Currículos em PDF disponíveis em português e inglês.
+- Imagem de compartilhamento para redes sociais e aplicativos de mensagem.
 - Contatos por e-mail, LinkedIn, GitHub e WhatsApp.
 
 ## Executar localmente
@@ -34,6 +36,9 @@ O GitHub Pages publica a branch `master`, na pasta raiz. O arquivo `CNAME` mant�
 .
 ├── assets/          # Bundles JavaScript e CSS, imagens e fontes
 ├── curriculo.html   # Currículo com opção de impressão/PDF
+├── Juan-Lopes-Silverio-Curriculo.pdf
+├── Juan-Lopes-Silverio-Resume.pdf
+├── og.png           # Imagem de compartilhamento
 ├── favicon.svg
 ├── index.html
 ├── CNAME
